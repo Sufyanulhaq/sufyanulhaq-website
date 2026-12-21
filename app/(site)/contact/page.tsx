@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact — 1st Line IT Support, Liverpool",
   description:
-    "Get in touch with Sufyan Ul Haq about developer roles, freelance web development projects, or technical collaborations.",
+    "Contact Sufyan Ul Haq about 1st Line IT Support, Service Desk or Technical Consultant roles in Liverpool or remote in the UK.",
   path: "/contact",
 });
 
@@ -24,9 +24,11 @@ export default async function ContactPage() {
             Contact
           </h1>
           <p className="mt-4 text-foreground/70">
-            Whether you&apos;re hiring for a developer role, have a freelance
-            web project in mind, or just want to say hello, I&apos;d like to
-            hear from you.
+            Hiring for a 1st Line IT Support, Service Desk or Technical
+            Consultant role? I&apos;d like to hear from you. I&apos;m based
+            in Liverpool, open to remote roles across the UK, and have the
+            right to work in the UK with no sponsorship required. For
+            freelance website enquiries, the same form works too.
           </p>
           {settings.whatsapp && (
             <div className="mt-6 flex flex-wrap gap-4">

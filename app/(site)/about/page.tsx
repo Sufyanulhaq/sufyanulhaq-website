@@ -9,9 +9,9 @@ import {
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About — 1st Line IT Support Experience & Skills",
   description:
-    "Background, experience, and skills of Sufyan Ul Haq, a software developer in Liverpool, UK who builds web applications and the AI features that go inside them.",
+    "Experience, skills and education of Sufyan Ul Haq, a 1st Line IT Support Technician in Liverpool, UK: service desk and desktop support across Windows, Microsoft 365, user accounts and remote support.",
   path: "/about",
 });
 
@@ -43,7 +43,16 @@ export default async function AboutPage() {
         <div className="mt-8 space-y-10">
           {experience.map((job) => (
             <div key={`${job.role}-${job.org}`}>
-              <h3 className="font-medium">{job.role}</h3>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="font-medium">{job.role}</h3>
+                {(job.startDate || job.endDate) && (
+                  <span className="text-sm text-foreground/60">
+                    {job.startDate}
+                    {job.startDate && job.endDate ? " – " : ""}
+                    {job.endDate}
+                  </span>
+                )}
+              </div>
               <p className="text-sm text-foreground/60">
                 {job.org}
                 {job.location ? `, ${job.location}` : ""}
@@ -74,6 +83,10 @@ export default async function AboutPage() {
             </div>
           ))}
         </div>
+        <p className="mt-6 text-sm text-foreground/60">
+          Languages: English (fluent), Urdu (native). Full UK driving
+          licence.
+        </p>
       </Section>
 
       <Section className="border-t border-border" reveal>
@@ -105,8 +118,10 @@ export default async function AboutPage() {
           Open to Opportunities
         </h2>
         <p className="mt-3 max-w-xl text-foreground/70">
-          I&apos;m open to software, web, and AI leaning developer roles,
-          freelance projects, and technical collaborations.
+          I&apos;m looking for a 1st Line IT Support, Service Desk or
+          Technical Consultant role in Liverpool or remote in the UK. Right
+          to work in the UK on a Graduate visa valid until August 2027, with
+          no employer sponsorship required.
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
           <Button href="/contact">Get in Touch</Button>

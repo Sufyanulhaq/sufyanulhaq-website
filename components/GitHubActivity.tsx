@@ -7,15 +7,14 @@ type Repo = {
   pushed_at: string;
 };
 
-// Curated rather than pulled by raw API sort order. Prioritises current
-// and technically strongest repos over whatever happens to be most
-// recently pushed, so this doesn't read as an inactive account.
+// Curated rather than pulled by raw API sort order. Only current, strongest
+// repos: older coursework-style repos (ROOF, last updated Mar 2023, and
+// Hotel-Booking-Website-Working-Code-master) were removed so this section
+// supports the IT support positioning instead of undercutting it.
 const FEATURED_REPOS = [
-  "ai-docs-assistant",
   "sufyanulhaq-website",
+  "ai-docs-assistant",
   "pulse",
-  "ROOF",
-  "Hotel-Booking-Website-Working-Code-master",
 ];
 
 async function getRepos(): Promise<Repo[]> {

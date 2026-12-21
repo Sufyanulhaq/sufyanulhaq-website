@@ -50,7 +50,14 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="relative space-y-5">
+      {/* Honeypot: hidden from people, filled by naive bots. The API route
+          silently drops submissions where this is non-empty. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="text-sm font-medium">
@@ -60,6 +67,7 @@ export function ContactForm() {
             id="name"
             name="name"
             type="text"
+            autoComplete="name"
             required
             className="mt-1.5 w-full rounded-lg border border-border bg-transparent px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/15"
           />
@@ -72,6 +80,7 @@ export function ContactForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             className="mt-1.5 w-full rounded-lg border border-border bg-transparent px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/15"
           />
@@ -86,6 +95,7 @@ export function ContactForm() {
           id="company"
           name="company"
           type="text"
+          autoComplete="organization"
           className="mt-1.5 w-full rounded-lg border border-border bg-transparent px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/15"
         />
       </div>
@@ -103,7 +113,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="text-sm text-red-600 dark:text-red-400">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {errorMessage}
         </p>
       )}

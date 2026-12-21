@@ -1,22 +1,14 @@
 import { client } from "@/sanity/lib/client";
 import { isSanityConfigured } from "@/sanity/env";
+import { projectsQuery, projectBySlugQuery } from "@/sanity/lib/queries";
+import { seedSiteSettings, seedProjects } from "@/sanity/seed-data";
 import {
-  siteSettingsQuery,
-  projectsQuery,
-  projectBySlugQuery,
-  skillGroupsQuery,
-  servicesQuery,
-  experienceQuery,
-  educationQuery,
-} from "@/sanity/lib/queries";
-import {
-  seedSiteSettings,
-  seedProjects,
-  seedSkillGroups,
-  seedServices,
-  seedExperience,
-  seedEducation,
-} from "@/sanity/seed-data";
+  cvPositioning,
+  cvExperience,
+  cvSkillGroups,
+  cvEducation,
+  cvServices,
+} from "./cv-content";
 import type {
   SiteSettings,
   Project,
@@ -46,34 +38,38 @@ async function sanityFetch<T>(
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  if (!isSanityConfigured) return seedSiteSettings;
+  // Positioning (headline, tagline, about text, SEO description) is
+  // code-controlled in lib/cv-content.ts so the site always matches the
+  // 1st Line IT Support CV, even if Sanity content is stale. Sanity still
+  // controls contact details and links.
+  const positioning = {
+    headline: cvPositioning.headline,
+    tagline: cvPositioning.tagline,
+    aboutParagraphs: cvPositioning.aboutParagraphs,
+    seoDescription: cvPositioning.seoDescription,
+  };
+
+  if (!isSanityConfigured) return { ...seedSiteSettings, ...positioning };
 
   const result = await sanityFetch<{
-    headline?: string;
-    tagline?: string;
-    aboutText?: string;
     email?: string;
     location?: string;
     githubUrl?: string;
     linkedinUrl?: string;
     whatsapp?: string;
-    seoDescription?: string;
-  } | null>(siteSettingsQuery);
+  } | null>(
+    `*[_type == "siteSettings"][0]{ email, location, githubUrl, linkedinUrl, whatsapp }`,
+  );
 
-  if (!result) return seedSiteSettings;
+  if (!result) return { ...seedSiteSettings, ...positioning };
 
   return {
-    headline: result.headline || seedSiteSettings.headline,
-    tagline: result.tagline || seedSiteSettings.tagline,
-    aboutParagraphs: result.aboutText
-      ? result.aboutText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-      : seedSiteSettings.aboutParagraphs,
+    ...positioning,
     email: result.email || seedSiteSettings.email,
     location: result.location || seedSiteSettings.location,
     githubUrl: result.githubUrl || seedSiteSettings.githubUrl,
     linkedinUrl: result.linkedinUrl || seedSiteSettings.linkedinUrl,
     whatsapp: result.whatsapp || seedSiteSettings.whatsapp,
-    seoDescription: result.seoDescription || seedSiteSettings.seoDescription,
   };
 }
 
@@ -103,26 +99,22 @@ export function getInProgressProjects(projects: Project[]) {
   return projects.filter((p) => p.status !== "completed");
 }
 
+// Experience, skills, education and freelance services match the CV and are
+// code-controlled (lib/cv-content.ts) for the same reason as positioning:
+// employers comparing the site with the CV must see the same story, dates
+// included, regardless of CMS state.
 export async function getSkillGroups(): Promise<SkillGroup[]> {
-  if (!isSanityConfigured) return seedSkillGroups;
-  const result = await sanityFetch<SkillGroup[]>(skillGroupsQuery);
-  return result?.length ? result : seedSkillGroups;
+  return cvSkillGroups;
 }
 
 export async function getServices(): Promise<Service[]> {
-  if (!isSanityConfigured) return seedServices;
-  const result = await sanityFetch<Service[]>(servicesQuery);
-  return result?.length ? result : seedServices;
+  return cvServices;
 }
 
 export async function getExperience(): Promise<Experience[]> {
-  if (!isSanityConfigured) return seedExperience;
-  const result = await sanityFetch<Experience[]>(experienceQuery);
-  return result?.length ? result : seedExperience;
+  return cvExperience;
 }
 
 export async function getEducation(): Promise<Education[]> {
-  if (!isSanityConfigured) return seedEducation;
-  const result = await sanityFetch<Education[]>(educationQuery);
-  return result?.length ? result : seedEducation;
+  return cvEducation;
 }

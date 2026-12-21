@@ -19,7 +19,12 @@ export async function sendContactEmail(payload: ContactPayload) {
   const settings = await getSiteSettings();
   const resend = new Resend(apiKey);
 
-  await resend.emails.send({
+  // The Resend SDK reports API failures in a returned `error` field rather
+  // than throwing. Ignoring it meant the form could show "Thanks for
+  // reaching out" when no email was ever delivered — lost enquiries with
+  // no trace. Surface the failure so the API route returns an error and
+  // the visitor is told to email directly instead.
+  const { error } = await resend.emails.send({
     from: `${site.name} Website <hello@sufyanulhaq.com>`,
     to: settings.email,
     replyTo: payload.email,
@@ -34,4 +39,9 @@ export async function sendContactEmail(payload: ContactPayload) {
       .filter(Boolean)
       .join("\n"),
   });
+
+  if (error) {
+    console.error("Resend failed to send contact email:", error);
+    throw new Error("Failed to send contact email");
+  }
 }

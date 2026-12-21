@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Services",
+  title: "Freelance Website Services",
   description:
-    "Web development, application, and automation services from Sufyan Ul Haq, a software developer based in Liverpool, UK.",
+    "Freelance WordPress website development, maintenance and account setup from Sufyan Ul Haq in Liverpool, UK, alongside his 1st Line IT Support role.",
   path: "/services",
 });
 
@@ -21,14 +21,19 @@ export default async function ServicesPage() {
     <>
       <Section className="pt-16 sm:pt-20" reveal>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Services
+          Freelance Website Services
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-foreground/70">
-          What I can build for you. Nothing is listed here that I can&apos;t
-          deliver.
+          Alongside my IT support work, I take on a small amount of
+          freelance WordPress website work for small businesses. My main
+          focus is 1st Line IT Support roles — see{" "}
+          <a href="/about" className="font-medium text-foreground hover:underline">
+            my experience
+          </a>
+          .
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
-          <Button href="/contact" trackEvent="Start a Project (Services)">Start a Project</Button>
+          <Button href="/contact" trackEvent="Start a Project (Services)">Discuss a Website</Button>
           {settings.whatsapp && (
             <Button href={whatsappUrl(settings.whatsapp)} variant="secondary" external trackEvent="WhatsApp Click (Services)">
               Message on WhatsApp
@@ -108,11 +113,11 @@ export default async function ServicesPage() {
         </h2>
         <p className="mt-3 max-w-xl text-foreground/70">
           If what you need doesn&apos;t fit neatly into the list above, tell me
-          about it. I&apos;ll be upfront if it&apos;s outside what I can deliver
-          right now.
+          about it. I&apos;ll be upfront if it&apos;s outside what I can take
+          on alongside my IT support role.
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
-          <Button href="/contact" trackEvent="Start a Project (Services)">Start a Project</Button>
+          <Button href="/contact" trackEvent="Start a Project (Services)">Discuss a Website</Button>
           {settings.whatsapp && (
             <Button href={whatsappUrl(settings.whatsapp)} variant="secondary" external trackEvent="WhatsApp Click (Services)">
               Message on WhatsApp
