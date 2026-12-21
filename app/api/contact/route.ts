@@ -7,6 +7,8 @@ const contactSchema = z.object({
   email: z.string().trim().email().max(320),
   company: z.string().trim().max(200).optional().or(z.literal("")),
   message: z.string().trim().min(1).max(5000),
+  // Honeypot field: real visitors never see or fill this.
+  website: z.string().max(500).optional().or(z.literal("")),
 });
 
 export async function POST(request: Request) {
@@ -18,6 +20,11 @@ export async function POST(request: Request) {
       { error: "Please fill in all required fields correctly." },
       { status: 400 },
     );
+  }
+
+  if (parsed.data.website) {
+    // Bot filled the honeypot: pretend success, send nothing.
+    return NextResponse.json({ ok: true });
   }
 
   try {

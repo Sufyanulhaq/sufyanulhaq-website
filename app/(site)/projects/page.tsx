@@ -4,9 +4,9 @@ import { getProjects, getCompletedProjects, getInProgressProjects } from "@/lib/
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Projects",
+  title: "Technical Projects",
   description:
-    "Software projects by Sufyan Ul Haq: full-stack web applications built with React, Next.js, Laravel, and PHP, covering UI, APIs, and databases.",
+    "Technical projects by Sufyan Ul Haq, a 1st Line IT Support Technician in Liverpool: deployment, DNS and HTTPS, APIs, databases and troubleshooting real systems.",
   path: "/projects",
 });
 
@@ -19,11 +19,12 @@ export default async function ProjectsPage() {
     <>
       <Section className="pt-16 sm:pt-20" reveal>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Selected Projects
+          Technical Projects
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-foreground/70">
-          A few projects that show how I work across web applications, UIs,
-          APIs, and databases.
+          Technical proof alongside my IT support experience: projects
+          covering deployment, DNS and HTTPS, hosting, APIs, databases and
+          diagnosing why real systems break.
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {completed.map((project) => (

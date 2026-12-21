@@ -8,16 +8,15 @@ import {
   getProjects,
   getCompletedProjects,
   getInProgressProjects,
-  getServices,
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/site";
-import { Bot, Code2, Workflow } from "lucide-react";
+import { Headphones, Monitor, Network } from "lucide-react";
 
 export async function generateMetadata() {
   const settings = await getSiteSettings();
   return pageMetadata({
-    title: `${settings.headline}`,
+    title: "1st Line IT Support Technician in Liverpool",
     description: settings.seoDescription,
     path: "/",
   });
@@ -25,65 +24,80 @@ export async function generateMetadata() {
 
 const capabilities = [
   {
-    icon: Bot,
-    title: "Python & AI Features",
+    icon: Headphones,
+    title: "First Line & Service Desk Support",
     description:
-      "Chat assistants that answer from your own documents, and Claude or OpenAI features added to the apps you already run, built in Python and FastAPI.",
+      "First point of contact for users: logging and tracking issues in a ticketing system, resolving what I can, escalating clearly when I can't, and keeping records of every fix.",
   },
   {
-    icon: Code2,
-    title: "Web Development",
+    icon: Monitor,
+    title: "Windows, Accounts & Devices",
     description:
-      "Modern, responsive web applications built with Next.js, React and TypeScript, with Laravel and PHP on the back end.",
+      "Windows rebuilds and clean installs, drivers and updates, Microsoft 365 and user account administration, hardware and peripheral diagnosis, and printer support.",
   },
   {
-    icon: Workflow,
-    title: "APIs & Automation",
+    icon: Network,
+    title: "Remote Support & Connectivity",
     description:
-      "Connecting services, integrating APIs, and scripting the repetitive parts away.",
+      "Remote support via TeamViewer and AnyDesk, plus TCP/IP, DNS and DHCP connectivity troubleshooting — backed by web development experience, so I understand the systems behind the tickets.",
   },
 ];
 
 const process = [
   {
     step: "01",
-    title: "Understand",
-    description: "Understand the problem, the requirements, and the users before any code.",
+    title: "Listen & Log",
+    description:
+      "Understand the issue and its impact on the user, then log it clearly in the ticketing system.",
   },
   {
     step: "02",
-    title: "Build",
-    description: "Design and develop the solution, built to be explained and defended.",
+    title: "Diagnose",
+    description:
+      "Work through hardware, software, account and connectivity causes methodically instead of guessing.",
   },
   {
     step: "03",
-    title: "Deploy",
-    description: "Get it running properly in a real production environment.",
+    title: "Resolve or Escalate",
+    description:
+      "Fix it at first line where possible; escalate with clear notes and what has already been tried where not.",
   },
   {
     step: "04",
-    title: "Support",
-    description: "Maintain, improve, and troubleshoot after launch.",
+    title: "Record & Follow Up",
+    description:
+      "Document the resolution so the next person — or the same user next month — isn't starting from zero.",
   },
 ];
 
 const openTo = [
-  "Software Development",
-  "AI & Automation Projects",
-  "Freelance Projects",
-  "Technical Collaborations",
+  "1st Line IT Support",
+  "Service Desk Analyst",
+  "Technical Consultant",
+  "Desktop Support",
+  "Liverpool & Remote (UK)",
+];
+
+// Strongest, most relevant projects first as technical proof. Weaker or
+// older projects stay on /projects but don't lead the homepage.
+const FEATURED_PROJECT_SLUGS = [
+  "sufyanulhaq-com",
+  "ai-docs-assistant",
+  "pulse",
 ];
 
 export default async function Home() {
-  const [settings, projects, services] = await Promise.all([
+  const [settings, projects] = await Promise.all([
     getSiteSettings(),
     getProjects(),
-    getServices(),
   ]);
 
-  const completed = getCompletedProjects(projects).slice(0, 3);
+  const completed = getCompletedProjects(projects);
+  const featured = FEATURED_PROJECT_SLUGS.map((slug) =>
+    completed.find((project) => project.slug === slug),
+  ).filter((project) => project !== undefined);
+  const homepageProjects = (featured.length > 0 ? featured : completed).slice(0, 3);
   const inProgress = getInProgressProjects(projects);
-  const featuredServices = services.slice(0, 3);
 
   return (
     <>
@@ -99,10 +113,15 @@ export default async function Home() {
             <p className="mt-6 max-w-xl text-lg text-foreground/70">
               {settings.tagline}
             </p>
+            <p className="mt-4 max-w-xl text-sm text-foreground/60">
+              Right to work in the UK on a Graduate visa valid until August
+              2027 — no employer sponsorship required. Full UK driving
+              licence.
+            </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/projects">View My Work</Button>
+              <Button href="/about">Experience &amp; Skills</Button>
               <Button href="/contact" variant="secondary">
-                Let&apos;s Work Together
+                Contact Me
               </Button>
             </div>
           </div>
@@ -130,15 +149,21 @@ export default async function Home() {
 
       <Section className="border-t border-border" reveal>
         <div className="mb-8 flex items-end justify-between">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Selected Projects
-          </h2>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">
+              Technical Proof
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-foreground/70">
+              Projects that show how I work with real systems: deployment,
+              DNS and HTTPS, logs, APIs and databases.
+            </p>
+          </div>
           <Button href="/projects" variant="secondary">
             All Projects
           </Button>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {completed.map((project) => (
+          {homepageProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
@@ -152,29 +177,6 @@ export default async function Home() {
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {inProgress.map((project) => (
               <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </Section>
-      )}
-
-      {featuredServices.length > 0 && (
-        <Section className="border-t border-border" reveal>
-          <div className="mb-8 flex items-end justify-between">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Services
-            </h2>
-            <Button href="/services" variant="secondary">
-              All Services
-            </Button>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {featuredServices.map((service) => (
-              <div key={service.slug} className="card-surface rounded-2xl p-6">
-                <h3 className="font-medium">{service.title}</h3>
-                <p className="mt-2 text-sm text-foreground/70">
-                  {service.summary}
-                </p>
-              </div>
             ))}
           </div>
         </Section>
@@ -200,7 +202,7 @@ export default async function Home() {
           Code on GitHub
         </h2>
         <p className="mt-3 max-w-xl text-foreground/70">
-          A few repositories, current and past, pulled live from GitHub.
+          A few current repositories, pulled live from GitHub.
         </p>
         <div className="mt-8">
           <GitHubActivity />
@@ -229,20 +231,29 @@ export default async function Home() {
             </span>
           ))}
         </div>
+        <p className="mt-6 max-w-xl text-sm text-foreground/60">
+          I also take on a small amount of freelance WordPress website work
+          alongside my IT support role.{" "}
+          <a href="/services" className="font-medium text-foreground hover:underline">
+            See freelance services
+          </a>
+          .
+        </p>
       </Section>
 
       <Section className="border-t border-border" reveal>
         <div className="card-surface rounded-2xl p-8 sm:p-10">
           <h2 className="text-2xl font-semibold tracking-tight">
-            Let&apos;s build something
+            Hiring for a 1st Line IT role?
           </h2>
           <p className="mt-3 max-w-xl text-foreground/70">
-            Hiring for a developer role, or have a project in mind? I&apos;d
-            like to hear from you.
+            I&apos;d like to hear from you. I&apos;m based in Liverpool, open
+            to remote roles across the UK, and available to discuss how my
+            support experience fits your team.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <Button href="/contact" trackEvent="Start a Project (Home)">
-              Start a Project
+            <Button href="/contact" trackEvent="Contact (Home)">
+              Get in Touch
             </Button>
             {settings.whatsapp && (
               <Button
@@ -255,7 +266,7 @@ export default async function Home() {
               </Button>
             )}
             <Button href="/about" variant="secondary">
-              More About Me
+              Experience &amp; Skills
             </Button>
           </div>
         </div>
